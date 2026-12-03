@@ -1,6 +1,6 @@
-# Agent Guidelines
+# Repository Guidelines
 
-## Project Context
+## Project Overview
 
 This is an open-source CLI tool used by other people. All changes should consider:
 - **Backwards compatibility** - consider impact on existing users when changing command syntax or flags, but don't let it block improvements
@@ -123,3 +123,78 @@ If a clone is missing or stale, run:
 ```bash
 just sources
 ```
+
+## Fork & Upstream Contribution Intent
+
+- Official upstream: [roman-16/proton-cli](https://github.com/roman-16/proton-cli).
+- This checkout is the [MikeeI/proton-cli](https://github.com/MikeeI/proton-cli) fork, not an independently owned product.
+- The goal is to support upstream with evidence-backed issues, comments, and pull requests.
+- `ISSUES.md` provides the compact finding overview and global ID allocator.
+- `issues/ISSUE-NNN.md` owns the complete durable record for one root cause.
+- `FORMAT.md` owns research, drafting, implementation authorization, approval, and publication rules.
+- Prefer small, well-scoped corrections with outsized maintainer or user value.
+- Recommend a pull request when a bounded verified fix is ready and no active implementation owns it.
+- Otherwise recommend a comment, a new issue, or continued investigation according to the evidence.
+- Apply `skill-fork-contribution-tracking` for ledger, lifecycle, personal-branch, and upstream handoff work.
+- Apply `skill-maintainer-communication` before external issues, pull requests, reviews, comments, or discussions.
+- Search existing work first and follow current upstream templates and disclosure rules.
+- Apply `skill-semantic-compression-3` when authoring or restructuring tracking content.
+- Apply `skill-git-commit-format` while respecting explicit upstream contribution conventions.
+- Never choose `Authorized-Work` or `Publication-Target` on the user's behalf.
+- `Research-and-Reporting` permits research, issues, and comments but no source implementation.
+- `Pull-Request-Implementation` authorizes only the scoped implementation recorded for that finding.
+- Base upstream contribution branches on current `upstream/main`.
+- Keep fork-only context, ledgers, configuration, and personal commits out of upstream contribution diffs.
+- Reproduce claimed bugs against current upstream and run the narrowest conclusive verification.
+- Publish one coherent root cause per issue, comment, or pull request.
+
+### Contribution Viability
+
+- Sampled window: 100 most recent closed pull requests; checked 2026-12-03.
+- Result: closed=0, mergedFromForks=0, closedUnmergedFromForks=0.
+- `CONTRIBUTING.md` states pull requests are turned off; upstream accepts bug reports, feature requests via issue templates, and Discussions. The zero-fork-PR sample therefore reflects policy, not maintainer rejection.
+- Publication targets are effectively `New-issue`, `Existing-issue-comment`, or a Discussion; `New-pull-request` requires a prior explicit maintainer invitation.
+- Source implementation on fork branches remains possible but cannot be submitted upstream without maintainer agreement; prefer issue-first contributions.
+
+### External publication approval
+
+Only an external issue, comment, review, discussion, or pull request write is approval-gated.
+Before publication, read current contribution guidance and explain applicable project policy.
+The human must be able to review and own every submission statement.
+Fork commits, pushes, tracking updates, and source implementation follow the active repository contract.
+
+## Branch Roles
+
+- The canonical upstream branch is `main`.
+- The `personal` branch owns fork context and contribution tracking.
+- Upstream-ready source work uses separate `feat/issue-NNN`, `fix/issue-NNN`, or `chore/issue-NNN` branches off `upstream/main`.
+- Remotes: `origin` is the personal fork, `upstream` is `roman-16/proton-cli`.
+
+## Finding and Contribution Ledger
+
+- At the start of every agent session, agents MUST read root `ISSUES.md` before repository work.
+- `ISSUES.md` owns the global `Next finding ID` allocator and compact cross-finding overview.
+- Each `issues/ISSUE-NNN.md` owns one finding's state, evidence, drafts, and next action.
+- `FORMAT.md` is authoritative for research, drafting, implementation boundaries, and publication format.
+- Before adding a finding, search the index and every relevant issue record for the same symptom or root cause.
+- New findings MUST use `Next finding ID`.
+- Create the issue file, add its index row, and increment the allocator together.
+- Finding IDs use `ISSUE-NNN`, start at `ISSUE-001`, and remain permanent.
+- Never reuse, renumber, or scope IDs by subsystem, status, session, or contribution type.
+- Update the issue file and `ISSUES.md` together after state, authorization, target, priority, next action, or reference changes.
+- Every issue record MUST use the field and section contract in `FORMAT.md`.
+- New findings start with `State: Investigating`, `Authorized-Work: Not-Selected`, and `Publication-Target: Not-Selected`.
+- New findings use `External-Reference: Not published.` until an external reference exists.
+- Keep findings Investigating until currentness, prior art, impact, and correction value are evidence-backed.
+- Clone detectors, AST matches, text similarity, shared names, and TODOs produce candidates only.
+- A duplication finding requires shared change pressure, realistic drift, and simpler consolidation.
+- The user selects `Authorized-Work` for each finding.
+- `Research-and-Reporting` MUST NOT implement the finding.
+- `Pull-Request-Implementation` MAY implement only the recorded scope after research resolves callers and failure modes.
+- Pull-request work MUST verify behavior, commit, push, and reach `PR-Ready` before publication.
+- Show the exact draft and target before publishing an issue, comment, or pull request to official upstream.
+- Publish to official upstream only after the user approves the exact current draft and target.
+- Any draft or target change requires showing the complete current draft and target again before publication.
+- Run the read-only validator bundled with `skill-fork-contribution-tracking` after every ledger mutation.
+- Record the final external URL in `External-Reference` immediately after publication.
+- Keep `FORMAT.md`, `ISSUES.md`, `issues/`, and fork-only `AGENTS.md` changes out of upstream contribution diffs.
