@@ -1,9 +1,9 @@
 # ISSUE-004 — kit: capped bulk selection is cut without a "more may exist" signal
 
-State: Draft-Ready
+State: Submitted
 Authorized-Work: Research-and-Reporting
 Publication-Target: New-issue
-External-Reference: Not published.
+External-Reference: https://github.com/roman-16/proton-cli/issues/36
 Contribution-Priority: Medium
 Root-Cause-Confidence: High
 Finding-Category: Correctness
@@ -59,9 +59,9 @@ None.
 
 ## Next-Action
 
-Summary: Await publication approval
-Action: Show the exact draft and target, then publish once approved.
-Done-When: The upstream issue URL is recorded in External-Reference.
+Summary: Watch maintainer response
+Action: Read the upstream thread and answer only with new evidence or requested facts.
+Done-When: The maintainer fixes, declines or closes the issue, and the record is archived with that evidence.
 
 ## Publication-Draft
 
